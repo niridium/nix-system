@@ -41,7 +41,7 @@ follows_focus = true
 hide_when_typing = true
 hide_timeout_ms = 4000
 [input.focus]
-follows_mouse = true
+follows_mouse = "sloppy"
 [input.drag_edge_scroll]
 enabled = true
 [keybinds]
