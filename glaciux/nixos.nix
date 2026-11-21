@@ -80,6 +80,8 @@
 
   console.useXkbConfig = true;
 
+  programs.zsh.enable = true;
+
   fonts = {
     enableDefaultPackages = true;
     packages = [pkgs.nerd-fonts.iosevka];

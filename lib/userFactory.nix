@@ -1,6 +1,7 @@
 {
   homeManager,
   config,
+  pkgs,
   user,
   lib,
   ...
@@ -13,6 +14,7 @@ in {
   };
   config = lib.mkIf cfg.enable {
     home-manager.users.${user} = homeManager;
+    users.defaultUserShell = pkgs.zsh;
     users.users.${user} = {
       inherit (cfg) linger;
       isNormalUser = true;

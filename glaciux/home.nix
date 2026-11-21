@@ -22,6 +22,7 @@
           keepassxc.enable = lib.mkDefault true;
           neovim.enable = lib.mkDefault true;
           ssh.enable = lib.mkDefault true;
+          zsh.enable = lib.mkDefault true;
         };
       }
       ./userMods/beets.nix
@@ -43,6 +44,7 @@
       ./userMods/nvim/nvim.nix
       ./userMods/obsStudio.nix
       ./userMods/qt.nix
+      ./userMods/zsh.nix
       ./userMods/ssh.nix
       ./userMods/umbriel/umbriel.nix
       ./userMods/vscode.nix
