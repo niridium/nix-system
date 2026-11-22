@@ -14,46 +14,46 @@ in {
       configPath = "${config.xdg.configHome}/mozilla/firefox";
       languagePacks = ["en-GB" "es-ES"];
       policies = {
-        AIControls = {
-          Default = {
-            Value = "blocked";
-            Locked = true;
-          };
-          Translations = {
-            Value = "available";
-            Locked = false;
-          };
-        };
-        AutofillAddressEnabled = false;
-        AutofillCreditCardEnabled = false;
-        CaptivePortal = false;
-        Cookies.Behavior = "reject-tracker-and-partition-foreign";
-        DisableAccounts = true;
-        DisableAppUpdate = true;
-        DisableFeedbackCommands = true;
-        DisableFirefoxScreenshots = true;
-        DisableFirefoxStudies = true;
-        DisableForgetButton = true;
-        DisableFormHistory = true;
-        DisplayBookmarksToolbar = "never";
-        DisplayMenuBar = "never";
-        DNSOverHTTPS = {
-          Enabled = false;
-          Locked = true;
-        };
-        DontCheckDefaultBrowser = true;
-        DownloadDirectory = "\${home}/Downloads";
-        EnableTrackingProtection = {
-          Value = true;
-          Locked = true;
-          Category = "strict";
-          BaselineExceptions = true;
-          ConvenientExceptions = true;
-        };
-        EncryptedMediaExtensions = {
-          Enabled = false;
-          Locked = true;
-        };
+        # AIControls = {
+        #   Default = {
+        #     Value = "blocked";
+        #     Locked = true;
+        #   };
+        #   Translations = {
+        #     Value = "available";
+        #     Locked = false;
+        #   };
+        # };
+        # AutofillAddressEnabled = false;
+        # AutofillCreditCardEnabled = false;
+        # CaptivePortal = false;
+        # Cookies.Behavior = "reject-tracker-and-partition-foreign";
+        # DisableAccounts = true;
+        # DisableAppUpdate = true;
+        # DisableFeedbackCommands = true;
+        # DisableFirefoxScreenshots = true;
+        # DisableFirefoxStudies = true;
+        # DisableForgetButton = true;
+        # DisableFormHistory = true;
+        # DisplayBookmarksToolbar = "never";
+        # DisplayMenuBar = "never";
+        # DNSOverHTTPS = {
+        #   Enabled = false;
+        #   Locked = true;
+        # };
+        # DontCheckDefaultBrowser = true;
+        # DownloadDirectory = "\${home}/Downloads";
+        # EnableTrackingProtection = {
+        #   Value = true;
+        #   Locked = true;
+        #   Category = "strict";
+        #   BaselineExceptions = true;
+        #   ConvenientExceptions = true;
+        # };
+        # EncryptedMediaExtensions = {
+        #   Enabled = false;
+        #   Locked = true;
+        # };
         ExtensionSettings = let
           mozilla = name: "https://addons.mozilla.org/firefox/downloads/latest/${name}/latest.xpi";
           force = {installation_mode = "force_installed";};
@@ -82,45 +82,49 @@ in {
             {install_url = mozilla "pywalfox";}
             // force
             // pin;
-          "{61a05c39-ad45-4086-946f-32adb0a40a9d}" =
-            {install_url = mozilla "linkding-extension";}
+          "CookieAutoDelete@kennydo.com" =
+            {install_url = mozilla "cookie-autodelete";}
+            // force
+            // pin;
+          "@testpilot-containers" =
+            {install_url = mozilla "multi-account-containers";}
             // force
             // pin;
         };
-        FirefoxHome = {
-          Search = false;
-          TopSites = true;
-          SponsoredTopSites = false;
-          Highlights = false;
-          Stories = false;
-          Locked = true;
-        };
-        FirefoxSuggest = {
-          WebSuggestions = false;
-          SponsorSuggestions = false;
-          ImproveSuggest = false;
-          Locked = true;
-        };
-        GenerativeAI.Chatbot = false;
-        Homepage = {
-          StartPage = "previous-session";
-          Locked = true;
-        };
-        HttpsOnlyMode = "force_enabled";
-        NetworkPrediction = true;
-        OfferToSaveLogins = false;
-        PasswordManagerEnabled = false;
-        # PDFjs.Enabled = false;
-        PictureInPicture = {
-          Enabled = true;
-          Locked = true;
-        };
-        PopupBlocking = {
-          Default = true;
-          Locked = true;
-        };
-        PrintingEnabled = false;
-        PromptForDownloadLocation = true;
+        # FirefoxHome = {
+        #   Search = false;
+        #   TopSites = true;
+        #   SponsoredTopSites = false;
+        #   Highlights = false;
+        #   Stories = false;
+        #   Locked = true;
+        # };
+        # FirefoxSuggest = {
+        #   WebSuggestions = false;
+        #   SponsorSuggestions = false;
+        #   ImproveSuggest = false;
+        #   Locked = true;
+        # };
+        # GenerativeAI.Chatbot = false;
+        # Homepage = {
+        #   StartPage = "previous-session";
+        #   Locked = true;
+        # };
+        # HttpsOnlyMode = "force_enabled";
+        # NetworkPrediction = true;
+        # OfferToSaveLogins = false;
+        # PasswordManagerEnabled = false;
+        # # PDFjs.Enabled = false;
+        # PictureInPicture = {
+        #   Enabled = true;
+        #   Locked = true;
+        # };
+        # PopupBlocking = {
+        #   Default = true;
+        #   Locked = true;
+        # };
+        # PrintingEnabled = false;
+        # PromptForDownloadLocation = true;
         SearchEngines = {
           PreventInstalls = true;
           Default = "SearXNG";
@@ -143,19 +147,19 @@ in {
             "Wikipedia"
           ];
         };
-        SearchSuggestEnabled = false;
-        SkipTermsOfUse = true;
-        StartDownloadsInTempDirectory = true;
-        TranslateEnabled = true;
-        UserMessaging = {
-          ExtensionRecommendations = false;
-          FeatureRecommendations = false;
-          UrlbarInterventions = false;
-          SkipOnboarding = true;
-          MoreFromMozilla = false;
-          FirefoxLabs = false;
-          Locked = true;
-        };
+        # SearchSuggestEnabled = false;
+        # SkipTermsOfUse = true;
+        # StartDownloadsInTempDirectory = true;
+        # TranslateEnabled = true;
+        # UserMessaging = {
+        #   ExtensionRecommendations = false;
+        #   FeatureRecommendations = false;
+        #   UrlbarInterventions = false;
+        #   SkipOnboarding = true;
+        #   MoreFromMozilla = false;
+        #   FirefoxLabs = false;
+        #   Locked = true;
+        # };
       };
     };
   };

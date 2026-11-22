@@ -16,10 +16,10 @@
 
     # Take file names from ./parts/ directory
     extraConfig = prefParts [
-      "fastfox"
-      "peskyfox"
-      "securefox"
-      "smoothfox"
+      # "fastfox"
+      # "peskyfox"
+      # "securefox"
+      # "smoothfox"
     ];
 
     # Take file names from /chrome/ directory in "https://github.com/MrOtherGuy/firefox-csshacks"
