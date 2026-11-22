@@ -25,5 +25,9 @@
       enable = true;
       defaultUser = "callisto";
     };
+    brave = {
+      enable = true;
+      useBraveOrigin = true;
+    };
   };
 }

@@ -9,6 +9,7 @@
   imports = [
     inputs.nix-index-database.nixosModules.default
     ./mods/appimage.nix
+    ./mods/brave.nix
     ./mods/btrfsMaintenance.nix
     ./mods/distributedBuilds.nix
     ./mods/fancontrol.nix
