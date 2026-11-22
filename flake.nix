@@ -16,6 +16,7 @@
     home-manager.url = "github:nix-community/home-manager";
     fluxr.url = "github:niridium/fluxr-backup";
     umbriel.url = "github:noctalia-dev/umbriel";
+    luciole.url = "github:noctalia-dev/luciole";
     firefox-csshacks = {
       url = "github:MrOtherGuy/firefox-csshacks";
       flake = false;

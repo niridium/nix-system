@@ -1,8 +1,9 @@
 {pkgs, ...}: {
   home.packages = with pkgs; [
     immich-cli
-    # gelly
     euphonica
+    picard
+    parabolic
     tutanota-desktop
     drawio
     typesetter
