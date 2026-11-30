@@ -7,7 +7,6 @@
   ...
 }: {
   imports = [
-    inputs.nix-index-database.nixosModules.default
     ./mods/appimage.nix
     ./mods/brave.nix
     ./mods/btrfsMaintenance.nix
@@ -81,7 +80,10 @@
 
   console.useXkbConfig = true;
 
-  programs.zsh.enable = true;
+  programs = {
+    zsh.enable = true;
+    comma.enable = true;
+  };
 
   fonts = {
     enableDefaultPackages = true;

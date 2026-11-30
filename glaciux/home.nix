@@ -11,6 +11,7 @@
     extraSpecialArgs = {inherit inputs;};
     backupFileExtension = "bkp";
     sharedModules = [
+      inputs.nix-index-database.homeModules.default
       ./homeBase.nix
       {
         glaciux = {
