@@ -39,7 +39,7 @@ in {
         ZSH_AI_OPENAI_MODEL="Qwen3.6-35B-A3B-UD-Q4_K_XL"
       '';
       initContent = ''
-        source .p10k.zsh
+        source $HOME/.p10k.zsh
       '';
       plugins = [
         {
