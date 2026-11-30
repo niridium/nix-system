@@ -1,6 +1,7 @@
 {
   imports = [./hardware-configuration.nix];
   programs.wayvnc.enable = true;
+  services.cron.enable = true;
   glaciux = {
     users.callisto.enable = true;
     btrfsMaintenance = {
