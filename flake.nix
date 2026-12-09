@@ -12,6 +12,10 @@
     fluxr.url = "github:niridium/fluxr-backup";
     umbriel.url = "github:noctalia-dev/umbriel";
     luciole.url = "github:noctalia-dev/luciole/v1.0.0";
+    secrets = {
+      url = "git+ssh://git@github.com/niridium/secrets";
+      flake = false;
+    };
     nix-secrets.url = "github:unnamed-systems/nix-secrets";
     firefox-csshacks = {
       url = "github:MrOtherGuy/firefox-csshacks";

@@ -213,7 +213,24 @@
         "nix-index-database": "nix-index-database",
         "nix-secrets": "nix-secrets",
         "nixpkgs": "nixpkgs_6",
+        "secrets": "secrets",
         "umbriel": "umbriel"
+      }
+    },
+    "secrets": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796837623,
+        "narHash": "sha256-dP5P2sWzXrYvjR90mPjEo0IcWIuvZED6Iph+uYgeHVk=",
+        "ref": "refs/heads/main",
+        "rev": "996a7e435cdf00ddc543e198de8380fb0efe52d1",
+        "revCount": 1,
+        "type": "git",
+        "url": "ssh://git@github.com/niridium/secrets"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/niridium/secrets"
       }
     },
     "umbriel": {
