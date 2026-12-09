@@ -3,10 +3,12 @@
   hostName,
   timeZone,
   inputs,
+  config,
   pkgs,
   ...
 }: {
   imports = [
+    inputs.nix-secrets.nixosModules.default
     ./mods/appimage.nix
     ./mods/brave.nix
     ./mods/btrfsMaintenance.nix
@@ -23,6 +25,7 @@
     ./mods/navidrome.nix
     ./mods/nh.nix
     ./mods/nixLd.nix
+    ./mods/nixSecrets.nix
     ./mods/ollama.nix
     ./mods/oom.nix
     ./mods/openssh.nix
@@ -123,6 +126,9 @@
       trusted-users = ["@wheel"];
       experimental-features = ["nix-command" "flakes"];
     };
-    extraOptions = ''warn-dirty = false'';
+    extraOptions = ''
+      !include ${config.security.nix-secrets.secrets."github/nix-pat".path}
+      warn-dirty = false
+    '';
   };
 }

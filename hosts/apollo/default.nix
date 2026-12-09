@@ -2,6 +2,7 @@
   imports = [./hardware-configuration.nix];
   programs.wayvnc.enable = true;
   services.cron.enable = true;
+  security.nix-secrets.identityPaths = ["/home/callisto/.ssh/key"];
   glaciux = {
     users.callisto.enable = true;
     btrfsMaintenance = {
