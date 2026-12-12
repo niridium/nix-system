@@ -7,6 +7,7 @@
     "net.ipv4.ip_forward" = true;
     "net.ipv6.conf.all.forwarding" = true;
   };
+  security.nix-secrets.identityPaths = ["/home/amalthea/.ssh/key"];
   glaciux = {
     users.amalthea = {
       enable = true;
