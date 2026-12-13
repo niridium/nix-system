@@ -50,6 +50,7 @@
       ./userMods/qt.nix
       ./userMods/zsh.nix
       ./userMods/ssh.nix
+      ./userMods/syncthing.nix
       ./userMods/umbriel/umbriel.nix
       ./userMods/vscode.nix
       ./userMods/zedEditor.nix

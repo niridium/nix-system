@@ -69,5 +69,6 @@
     beets.enable = false;
     vscode.enable = true;
     obs-studio.enable = true;
+    syncthing.enable = true;
   };
 }

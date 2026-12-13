@@ -1,5 +1,6 @@
 {
   glaciux = {
+    syncthing.enable = true;
     # qt.enable = true;
     # noctalia.enable = true;
     # gtk.enable = true;
