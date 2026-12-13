@@ -11,7 +11,6 @@
     home-manager.url = "github:nix-community/home-manager";
     fluxr.url = "github:niridium/fluxr-backup";
     umbriel.url = "github:noctalia-dev/umbriel";
-    luciole.url = "github:noctalia-dev/luciole/v1.0.0";
     secrets = {
       url = "git+ssh://git@github.com/niridium/secrets";
       flake = false;

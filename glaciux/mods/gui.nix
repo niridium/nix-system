@@ -1,6 +1,5 @@
 {
   config,
-  inputs,
   pkgs,
   lib,
   ...
@@ -34,7 +33,7 @@ in {
         home.packages = with pkgs; [
           xwayland-satellite # X11 compatibility
           ddcutil # Backlight control
-          inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+          luciole
           # pcmanfm
           # file-roller
           imv # Image viewer
