@@ -19,7 +19,6 @@
     poppler-utils
     python3
   ];
-  glaciux.eclipse.enable = true;
   programs = {
     rclone = {
       enable = true;
@@ -69,6 +68,7 @@
     beets.enable = false;
     vscode.enable = true;
     obs-studio.enable = true;
+    eclipse.enable = true;
     syncthing.enable = true;
   };
 }
