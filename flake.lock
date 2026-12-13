@@ -187,11 +187,11 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1796837623,
-        "narHash": "sha256-dP5P2sWzXrYvjR90mPjEo0IcWIuvZED6Iph+uYgeHVk=",
+        "lastModified": 1797164960,
+        "narHash": "sha256-le8nZ3pdPgGl+IL1iWPrBYyjJHspl9Z3mIPIlFGdmYI=",
         "ref": "refs/heads/main",
-        "rev": "996a7e435cdf00ddc543e198de8380fb0efe52d1",
-        "revCount": 1,
+        "rev": "e091b5560baed4eab99311ca489d96688980cd9f",
+        "revCount": 3,
         "type": "git",
         "url": "ssh://git@github.com/niridium/secrets"
       },
