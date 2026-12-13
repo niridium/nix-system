@@ -12,6 +12,7 @@
     backupFileExtension = "bkp";
     sharedModules = [
       inputs.nix-index-database.homeModules.default
+      inputs.nix-secrets.homeManagerModules.default
       ./homeBase.nix
       {
         glaciux = {
@@ -22,6 +23,7 @@
           git.enable = lib.mkDefault true;
           keepassxc.enable = lib.mkDefault true;
           neovim.enable = lib.mkDefault true;
+          nixSecrets.enable = lib.mkDefault true;
           ssh.enable = lib.mkDefault true;
           zsh.enable = lib.mkDefault true;
         };
@@ -43,6 +45,7 @@
       ./userMods/noctalia/noctalia.nix
       ./userMods/niri/niri.nix
       ./userMods/nvim/nvim.nix
+      ./userMods/nixSecrets.nix
       ./userMods/obsStudio.nix
       ./userMods/qt.nix
       ./userMods/zsh.nix

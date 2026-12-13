@@ -1,4 +1,6 @@
 {inputs, ...}: {
+  # NixOS-level secrets only (needed by the nix daemon); user-level secrets
+  # live in ../userMods/nixSecrets.nix.
   security.nix-secrets = {
     enable = true;
     storage = inputs.secrets;
