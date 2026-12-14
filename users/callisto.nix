@@ -57,6 +57,7 @@
     };
   };
   glaciux = {
+    backrest.enable = true;
     firefox.enable = true;
     zed-editor.enable = true;
     qt.enable = true;

@@ -28,6 +28,7 @@
           zsh.enable = lib.mkDefault true;
         };
       }
+      ./userMods/backrest.nix
       ./userMods/beets.nix
       ./userMods/btop.nix
       ./userMods/cava.nix
