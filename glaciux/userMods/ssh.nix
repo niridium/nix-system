@@ -14,6 +14,11 @@
           hostname = "100.72.107.3";
           user = "amalthea";
         };
+        "storage-box-1" = {
+          hostname = "u651371.your-storagebox.de";
+          user = "u651371";
+          port = 23;
+        };
         "codeberg.org" = {
           hostname = "codeberg.org";
           user = "git";
