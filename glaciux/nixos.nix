@@ -109,7 +109,7 @@
 
   environment.systemPackages = with pkgs; [
     rclone
-    inputs.fluxr.packages.${stdenv.hostPlatform.system}.default
+    inputs.fluxr.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   systemd.services.systemd-suspend.serviceConfig.Environment = "SYSTEMD_SLEEP_FREEZE_USER_SESSIONS=0"; # Fix system freezing after suspend
