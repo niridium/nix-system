@@ -10,13 +10,14 @@ in {
     size = lib.mkOption {
       type = lib.types.int;
       default = 8;
+      description = "Swap file size in GB";
     };
     zswapPool = lib.mkOption {
       type = lib.types.int;
       default = 25;
     };
   };
-  config = {
+  config = lib.mkIf cfg.enable {
     boot.zswap = {
       enable = true;
       maxPoolPercent = cfg.zswapPool;
