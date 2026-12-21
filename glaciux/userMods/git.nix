@@ -2,9 +2,23 @@
   config,
   lib,
   ...
-}: {
-  options.glaciux.git.enable = lib.mkEnableOption "git";
-  config = lib.mkIf config.glaciux.git.enable {
+}: let
+  cfg = config.glaciux.git;
+in {
+  options.glaciux.git = {
+    enable = lib.mkEnableOption "git";
+    userName = lib.mkOption {
+      type = lib.types.str;
+      default = "";
+      description = "Git user.name";
+    };
+    userEmail = lib.mkOption {
+      type = lib.types.str;
+      default = "";
+      description = "Git user.email";
+    };
+  };
+  config = lib.mkIf cfg.enable {
     programs.git = {
       enable = true;
       signing = {
@@ -17,8 +31,8 @@
         core.autocrlf = "input";
         gpg.format = "ssh";
         user = {
-          name = "niridium";
-          email = "niridium@tuta.io";
+          name = cfg.userName;
+          email = cfg.userEmail;
         };
         alias = {
           lg = "log --oneline --graph --all";

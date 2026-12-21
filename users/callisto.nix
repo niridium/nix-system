@@ -63,6 +63,10 @@ in {
     };
   };
   glaciux = {
+    git = {
+      userName = "niridium";
+      userEmail = "niridium@tuta.io";
+    };
     ssh.extraSettings = {
       "cronos" = {
         hostname = "100.72.107.3";
