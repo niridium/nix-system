@@ -20,6 +20,7 @@
       wireless.enable = true;
       graphics32Bit = true;
     };
+    fancontrol.enable = true;
     distributedBuilds = {
       enable = true;
       remoteHost = "cronos";
