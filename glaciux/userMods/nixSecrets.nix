@@ -3,19 +3,17 @@
   inputs,
   lib,
   ...
-}: {
+}: let
+  cfg = config.glaciux.nixSecrets;
+  secrets = import ../../lib/secrets.nix;
+in {
   options.glaciux.nixSecrets.enable = lib.mkEnableOption "nix-secrets integration";
-
-  config = lib.mkIf config.glaciux.nixSecrets.enable {
+  config = lib.mkIf cfg.enable {
     security.nix-secrets = {
       enable = true;
       identityPaths = ["/home/${config.home.username}/.ssh/key"];
       storage = inputs.secrets;
-      recipientAliases = {
-        apollo = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFH4Cfud1TJCEfVzRs3Tu7gdcpoe3b7ks3dgKg2KeXXU callisto@apollo";
-        cronos = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP27DGXJgT4LPslWitSaA/UupXxwPVa1foYsg94xy/uR amalthea@cronos";
-        all = ["apollo" "cronos"];
-      };
+      inherit (secrets) recipientAliases;
       secrets = {
         "syncthing-pwd" = {
           recipients = ["all"];
