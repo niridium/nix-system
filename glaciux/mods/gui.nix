@@ -21,7 +21,7 @@ in {
       gvfs.enable = true; # Filesystems tool for Nautilus
       greetd = {
         enable = true;
-        settings.default_session.user = config.glaciux.gui.defaultUser;
+        settings.default_session.user = cfg.defaultUser;
       };
       displayManager = {
         noctalia-greeter.enable = true;
@@ -34,8 +34,6 @@ in {
           xwayland-satellite # X11 compatibility
           ddcutil # Backlight control
           luciole
-          # pcmanfm
-          # file-roller
           imv # Image viewer
           mpv # Video player
           sioyek # PDF reader
@@ -45,7 +43,6 @@ in {
           package = pkgs.catppuccin-cursors.mochaDark;
           name = "catppuccin-mocha-dark-cursors";
           size = 24;
-          # x11.enable removed: Wayland-only (no .Xresources needed)
           gtk.enable = true;
         };
       }
