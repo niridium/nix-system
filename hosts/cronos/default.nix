@@ -50,7 +50,10 @@
       allowUsers = ["amalthea"];
     };
     ollama.enable = false;
-    llamaCpp.enable = true;
+    llamaCpp = {
+      enable = true;
+      modelsDir = "/storage/models";
+    };
     linkding.enable = false;
     virtualisation.enable = true;
     webdav = {
