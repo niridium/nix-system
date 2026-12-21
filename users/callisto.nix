@@ -63,6 +63,17 @@ in {
     };
   };
   glaciux = {
+    ssh.extraSettings = {
+      "cronos" = {
+        hostname = "100.72.107.3";
+        user = "amalthea";
+      };
+      "storage-box-1" = {
+        hostname = "u651371.your-storagebox.de";
+        user = "u651371";
+        port = 23;
+      };
+    };
     backrest.enable = true;
     firefox.enable = true;
     zed-editor.enable = true;

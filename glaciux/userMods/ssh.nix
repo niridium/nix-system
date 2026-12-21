@@ -2,32 +2,34 @@
   config,
   lib,
   ...
-}: {
-  options.glaciux.ssh.enable = lib.mkEnableOption "ssh";
-  config = lib.mkIf config.glaciux.ssh.enable {
+}: let
+  cfg = config.glaciux.ssh;
+in {
+  options.glaciux.ssh = {
+    enable = lib.mkEnableOption "ssh";
+    extraSettings = lib.mkOption {
+      type = lib.types.attrs;
+      default = {};
+      description = "Extra host entries for programs.ssh.settings";
+    };
+  };
+  config = lib.mkIf cfg.enable {
     services.ssh-agent.enable = true;
     programs.ssh = {
       enable = true;
       enableDefaultConfig = false;
-      settings = {
-        "cronos" = {
-          hostname = "100.72.107.3";
-          user = "amalthea";
-        };
-        "storage-box-1" = {
-          hostname = "u651371.your-storagebox.de";
-          user = "u651371";
-          port = 23;
-        };
-        "codeberg.org" = {
-          hostname = "codeberg.org";
-          user = "git";
-        };
-        "github.com" = {
-          hostname = "github.com";
-          user = "git";
-        };
-      };
+      settings =
+        {
+          "codeberg.org" = {
+            hostname = "codeberg.org";
+            user = "git";
+          };
+          "github.com" = {
+            hostname = "github.com";
+            user = "git";
+          };
+        }
+        // cfg.extraSettings;
       extraOptionOverrides = {
         "PasswordAuthentication" = "no";
         "KbdInteractiveAuthentication" = "no";
