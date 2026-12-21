@@ -3,9 +3,11 @@
   pkgs,
   lib,
   ...
-}: {
-  options.glaciux.fancontrol.enable = lib.mkEnableOption "fan controls";
-  config = lib.mkIf config.glaciux.fancontrol.enable {
+}: let
+  cfg = config.glaciux.fancontrol;
+in {
+  options.glaciux.fancontrol.enable = lib.mkEnableOption "ThinkPad fan controls";
+  config = lib.mkIf cfg.enable {
     users.groups.fan_ctl = {};
     boot.extraModprobeConfig = ''
       options thinkpad_acpi fan_control=1

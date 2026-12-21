@@ -38,7 +38,6 @@
 
   glaciux = {
     appimage.enable = lib.mkDefault true;
-    fancontrol.enable = lib.mkDefault true;
     flatpak.enable = lib.mkDefault true;
     hardware.enable = lib.mkDefault true;
     nh.enable = lib.mkDefault true;
