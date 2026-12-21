@@ -33,11 +33,6 @@ in {
         path = "$HOME/.zsh_history";
         share = true;
       };
-      envExtra = ''
-        ZSH_AI_PROVIDER="openai"
-        ZSH_AI_OPENAI_URL="https://llamacpp.sole-alkaid.ts.net/v1/chat/completions"
-        ZSH_AI_OPENAI_MODEL="Qwen3.6-35B-A3B-UD-Q4_K_XL"
-      '';
       initContent = ''
         source $HOME/.p10k.zsh
       '';
@@ -51,11 +46,6 @@ in {
             rev = "v1.21.0";
             sha256 = "sha256-Plv/JqwPjat0JLW4sKw6KdoB2v4Ol0zSFIldHqj5ku0=";
           };
-        }
-        {
-          name = "ai";
-          src = pkgs.zsh-ai;
-          file = "share/zsh-ai/zsh-ai.plugin.zsh";
         }
         {
           name = "vi-mode";
