@@ -40,7 +40,11 @@
       enable = true;
       mediaLocation = "/storage/immich";
     };
-    navidrome.enable = true;
+    navidrome = {
+      enable = true;
+      musicFolder = "/storage/Music";
+      backupPath = "/storage/navidrome";
+    };
     openssh = {
       enable = true;
       allowUsers = ["amalthea"];
