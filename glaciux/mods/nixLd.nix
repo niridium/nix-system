@@ -3,9 +3,11 @@
   pkgs,
   lib,
   ...
-}: {
+}: let
+  cfg = config.glaciux.nixLd;
+in {
   options.glaciux.nixLd.enable = lib.mkEnableOption "nix-ld";
-  config = lib.mkIf config.glaciux.nixLd.enable {
+  config = lib.mkIf cfg.enable {
     programs.nix-ld = {
       enable = true;
       libraries = with pkgs; [

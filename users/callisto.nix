@@ -91,6 +91,9 @@ in {
     vscode.enable = true;
     obs-studio.enable = true;
     eclipse.enable = true;
-    syncthing.enable = true;
+    syncthing = {
+      enable = true;
+      passwordFile = config.security.nix-secrets.secrets."syncthing-pwd".path;
+    };
   };
 }
