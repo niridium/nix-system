@@ -18,6 +18,7 @@
     hardware = {
       laptop.enable = true;
       wireless.enable = true;
+      graphics32Bit = true;
     };
     distributedBuilds = {
       enable = true;

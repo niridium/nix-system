@@ -9,6 +9,11 @@ in {
     enable = lib.mkEnableOption "hardware configurations";
     laptop.enable = lib.mkEnableOption "laptop features";
     wireless.enable = lib.mkEnableOption "wireless connectivity";
+    graphics32Bit = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = "Enable 32-bit graphics libraries (Wine, Steam, etc.)";
+    };
   };
   config = lib.mkIf cfg.enable {
     powerManagement.powertop.enable = cfg.laptop.enable;
@@ -17,7 +22,7 @@ in {
       bluetooth.enable = cfg.wireless.enable;
       graphics = {
         enable = true;
-        enable32Bit = true;
+        enable32Bit = cfg.graphics32Bit;
       };
     };
     services = lib.mkIf cfg.laptop.enable {
