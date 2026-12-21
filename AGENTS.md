@@ -11,6 +11,8 @@ memory when they conflict.
 must be inert unless its `enable` option is set.
 - NixOS module `enable` flags live in **host files** (`hosts/<host>/default.nix`).
 - HM module `enable` flags live in **user files** (`users/<name>.nix`).
+- Shared data used by both NixOS and HM modules (e.g., nix-secrets recipient
+  aliases) lives in `lib/` and is imported by the modules that need it.
 
 ## Writing Nix
 
@@ -31,6 +33,11 @@ in {
 
 Modules must be **generic** — never hard-code a host or user name in `glaciux/`.
 Host/user specifics belong in `hosts/<host>/` and `users/<name>.nix`.
+
+Modules may have **required options** (no default value). When a module has
+required options, the host/user file that enables the module must also set
+those options. Use `lib.types.str` or similar without a `default` to mark an
+option as required.
 
 Look up option names on [search.nixos.org](https://search.nixos.org/options?channel=unstable) first, then
 in the local source (`nixos-option`, `nix repl`).
