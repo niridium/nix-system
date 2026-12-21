@@ -1,4 +1,10 @@
-{pkgs, ...}: {
+{
+  config,
+  pkgs,
+  ...
+}: let
+  home = config.home.homeDirectory;
+in {
   home.packages = with pkgs; [
     discord
     immich-cli
@@ -31,7 +37,7 @@
           shell_type = "unix";
           md5sum_command = "md5sum";
           sha1sum_command = "sha1sum";
-          known_hosts_file = "/home/callisto/.ssh/known_hosts";
+          known_hosts_file = "${home}/.ssh/known_hosts";
         };
         storage-box-1-crypted = {
           config = {
@@ -39,7 +45,7 @@
             remote = "storage-box-1:encrypted";
           };
           secrets = {
-            password = "/home/callisto/.config/rclone/storage-box-1-crypted.pswd";
+            password = "${home}/.config/rclone/storage-box-1-crypted.pswd";
           };
         };
         cronos-box = {
@@ -50,7 +56,7 @@
           };
           mounts."/" = {
             enable = true;
-            mountPoint = "/home/callisto/cronos-box";
+            mountPoint = "${home}/cronos-box";
           };
         };
       };
