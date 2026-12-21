@@ -12,6 +12,11 @@ in {
       type = lib.types.str;
       default = "";
     };
+    sshUser = lib.mkOption {
+      type = lib.types.str;
+      default = "hyperion";
+      description = "SSH user for distributed builds and builder system user";
+    };
     isBuilder = lib.mkOption {
       type = lib.types.bool;
       default = false;
@@ -22,11 +27,11 @@ in {
       distributedBuilds = true;
       settings.builders-use-substitutes = true;
       nrBuildUsers = 64;
-      settings.trusted-users = ["hyperion"];
+      settings.trusted-users = [cfg.sshUser];
       buildMachines = lib.mkIf (cfg.remoteHost != "") [
         {
           hostName = cfg.remoteHost;
-          sshUser = "hyperion";
+          inherit (cfg) sshUser;
           system = pkgs.stdenv.hostPlatform.system;
           supportedFeatures = ["nixos-test" "big-parallel" "kvm"];
           maxJobs = 16;
@@ -36,7 +41,7 @@ in {
     };
     users = lib.mkIf cfg.isBuilder {
       groups.remotebuild = {};
-      users.hyperion = {
+      users.${cfg.sshUser} = {
         isSystemUser = true;
         group = "remotebuild";
         useDefaultShell = true;
