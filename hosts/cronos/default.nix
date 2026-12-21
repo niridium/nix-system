@@ -36,7 +36,10 @@
       enable = true;
       isBuilder = true;
     };
-    immich.enable = true;
+    immich = {
+      enable = true;
+      mediaLocation = "/storage/immich";
+    };
     navidrome.enable = true;
     openssh = {
       enable = true;
