@@ -26,13 +26,6 @@ in {
         enable = true;
         package = pkgs.waydroid-nftables;
       };
-      # docker = {
-      #   rootless = {
-      #     enable = true;
-      #     setSocketVariable = true;
-      #   };
-      #   storageDriver = "btrfs";
-      # };
       podman = {
         enable = true;
         dockerCompat = true;

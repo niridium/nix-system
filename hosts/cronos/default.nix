@@ -21,17 +21,6 @@
       };
     };
     swap.enable = true;
-    # gui = {
-    #   enable = true;
-    #   defaultUser = "amalthea";
-    # };
-    # gaming = {
-    #   enable = true;
-    #   server = {
-    #     enable = true;
-    #     virtualDisplay = "0000:0c:00.0";
-    #   };
-    # };
     distributedBuilds = {
       enable = true;
       isBuilder = true;
@@ -49,12 +38,10 @@
       enable = true;
       allowUsers = ["amalthea"];
     };
-    ollama.enable = false;
     llamaCpp = {
       enable = true;
       modelsDir = "/storage/models";
     };
-    linkding.enable = false;
     virtualisation.enable = true;
     webdav = {
       enable = true;

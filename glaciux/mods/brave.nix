@@ -7,7 +7,6 @@
   cfg = config.glaciux.brave;
   messagingHosts = {
     programs = {
-      # brave.nativeMessagingHosts = [pkgs.keepassxc];
       brave-origin.nativeMessagingHosts = [pkgs.keepassxc];
     };
   };
