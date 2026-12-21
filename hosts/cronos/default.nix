@@ -38,7 +38,10 @@
     };
     immich.enable = true;
     navidrome.enable = true;
-    openssh.enable = true;
+    openssh = {
+      enable = true;
+      allowUsers = ["amalthea"];
+    };
     ollama.enable = false;
     llamaCpp.enable = true;
     linkding.enable = false;
