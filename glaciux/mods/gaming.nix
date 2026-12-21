@@ -33,7 +33,7 @@ in {
       extest.enable = true;
       extraCompatPackages = [pkgs.proton-ge-bin];
     };
-    boot.kernelParams = lib.mkIf (cfg.server.virtualDisplay != "") ["amdgpu.virtual_display=${cfg.server.virtualDisplay},x"];
+    boot.kernelParams = lib.mkIf (cfg.server.enable && cfg.server.virtualDisplay != "") ["amdgpu.virtual_display=${cfg.server.virtualDisplay},x"];
     services = lib.mkMerge [
       {
         udev.extraRules = ''
