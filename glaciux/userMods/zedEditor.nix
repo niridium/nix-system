@@ -28,6 +28,46 @@ in {
         "lua"
       ];
       userSettings = {
+        proxy = "";
+        agent = {
+          favorite_models = [];
+          commit_message_model = {
+            provider = "mistral";
+            model = "codestral-latest";
+            enable_thinking = false;
+          };
+          model_parameters = [];
+        };
+        edit_predictions = {
+          mode = "subtle";
+          provider = "codestral";
+          codestral = {
+            model = "codestral-latest";
+          };
+        };
+        agent_servers = {
+          mistral-vibe = {
+            favorite_config_option_values = {
+              model = [
+                "mistral-5-0-nano"
+                "mistral-5-0-flash"
+              ];
+            };
+            default_config_options = {
+              mode = "smart-approve";
+              thinking = "high";
+              model = "mistral-5-0-flash";
+            };
+            type = "registry";
+          };
+        };
+        terminal = {
+          shell = "system";
+        };
+        cli_default_open_behavior = "existing_window";
+        search = {
+          button = false;
+        };
         autosave = "on_focus_change";
         auto_update = false;
         bottom_dock_layout = "full";
@@ -41,7 +81,7 @@ in {
         close_panel_on_toggle = true;
         code_lens = "on";
         diff_view_style = "unified";
-        disable_ai = true;
+        disable_ai = false;
         drop_target_size = 0.5;
         rounded_selection = false;
         gutter = {
@@ -75,8 +115,20 @@ in {
           show_commit_summary = true;
           location = "status_bar";
         };
-        inlay_hints.enabled = true;
+        icon_theme = {
+          dark = "Zed (Default)";
+          light = "Zed (Default)";
+          mode = "system";
+        };
+        inlay_hints = {
+          show_background = true;
+          show_other_hints = true;
+          show_value_hints = true;
+          show_type_hints = true;
+          enabled = true;
+        };
         journal.hour_format = "hour24";
+        scroll_beyond_last_line = "vertical_scroll_margin";
         semantic_tokens = "combined";
         document_folding_ranges = "on";
         soft_wrap = "editor_width";
@@ -114,8 +166,8 @@ in {
         completions.words = "enabled";
         text_rendering_mode = "grayscale";
         markdown_preview = {
-          font_family = "Iosevka Nerd Font";
           code_font_family = "Iosevka Nerd Font Mono";
+          font_family = "Iosevka Nerd Font";
         };
         indent_guides = {
           enabled = true;
@@ -124,32 +176,59 @@ in {
           coloring = "indent_aware";
           background_coloring = "indent_aware";
         };
-
         languages = {
+          Java = {
+            colorize_brackets = false;
+            inlay_hints = {
+              enabled = false;
+              show_background = false;
+            };
+            format_on_save = "on";
+          };
+          JavaScript = {
+            format_on_save = "on";
+          };
+          C = {
+            format_on_save = "on";
+          };
+          Nix = {
+            format_on_save = "on";
+            formatter = {
+              external = {
+                command = "alejandra";
+              };
+            };
+            language_servers = [
+              "!nil"
+              "nixd"
+            ];
+          };
           ${"Shell Script"} = {
             format_on_save = "on";
             formatter = {
               external = {
-                command = "shfmt";
                 arguments = [
                   "--filename"
                   "{buffer_path}"
                   "--indent"
                   "4"
                 ];
+                command = "shfmt";
               };
             };
           };
-          Nix = {
-            language_servers = [
-              "!nil"
-              "nixd"
-            ];
-            format_on_save = "on";
-            formatter = {
-              external = {
-                command = "alejandra";
+        };
+        lsp = {
+          tinymist = {
+            initialization_options = {
+              preview = {
+                background = {
+                  enabled = true;
+                };
               };
+            };
+            settings = {
+              formatterMode = "typstyle";
             };
           };
         };
