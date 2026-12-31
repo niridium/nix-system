@@ -20,7 +20,8 @@ Personal NixOS flake — multi-host, multi-user, composable feature flags.
 │   └── default.nix        # Applies userFactory for each user in the users list
 └── lib/
     ├── userFactory.nix    # Wraps each user's HM config
-    └── secrets.nix        # Shared nix-secrets recipient aliases (host SSH public keys)
+    ├── secrets.nix        # Shared nix-secrets recipient aliases (host SSH public keys)
+    └── storageBox.nix     # Shared storage-box config (connection data + rclone/ssh shapes)
 ```
 
 ## Enabled by default
@@ -28,7 +29,27 @@ Personal NixOS flake — multi-host, multi-user, composable feature flags.
 These modules have `enable = mkDefault true`:
 
 **NixOS** — `appimage`, `flatpak`, `hardware`, `nh`, `nix-ld`, `nixSecrets`, `oom`, `tailscale`
-**Home Manager** — `btop`, `direnv`, `eza`, `foot`, `git`, `keepassxc`, `neovim`, `nixSecrets`, `ssh`, `zsh`
+**Home Manager** — `btop`, `direnv`, `eza`, `foot`, `git`, `keepassxc`, `neovim`, `nixSecrets`, `rclone`, `ssh`, `zsh`
+
+## Shared configuration (`lib/`)
+
+Config that would otherwise be duplicated — needed by several users, hosts,
+or modules — is defined **once** in `lib/` and imported where needed (single
+source of truth).
+
+- **Rule of thumb:** if the same value would be written in two places (two
+  user files, two host files, or two modules), extract it to `lib/` instead
+  of copying it.
+- **`lib/` files are pure data:** plain attrsets, or functions of `home`
+  when a value needs the user's home directory. No options, no module logic.
+- **Define once, derive shapes:** shared values live in a `let` at the top
+  of the file; each consumer shape is derived from them in the same file.
+- **Modules stay generic:** modules in `glaciux/` import the `lib/` data and
+  merge it with user-provided options, so users can still extend or override.
+- **Adding a host or user:** host/user-specific values stay in
+  `hosts/<host>/default.nix` and `users/<name>.nix`. If the new host or user
+  needs config that already exists elsewhere, import or extend the shared
+  `lib/` data — never copy values into the host/user file.
 
 ## Module options reference
 
@@ -69,6 +90,7 @@ These modules have `enable = mkDefault true`:
 | `backrest` | — | — |
 | `git` | — | `userName`, `userEmail` |
 | `nixSecrets` | — | — |
+| `rclone` | — | `remotes` (attrs, merged with shared remotes from `lib/`) |
 | `ssh` | — | `extraSettings` (attrs) |
 | `syncthing` | `passwordFile` | — |
 | `zsh` | — | — |

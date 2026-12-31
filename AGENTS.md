@@ -11,8 +11,17 @@ memory when they conflict.
 must be inert unless its `enable` option is set.
 - NixOS module `enable` flags live in **host files** (`hosts/<host>/default.nix`).
 - HM module `enable` flags live in **user files** (`users/<name>.nix`).
-- Shared data used by both NixOS and HM modules (e.g., nix-secrets recipient
-  aliases) lives in `lib/` and is imported by the modules that need it.
+- Config that would be duplicated across users, hosts, or modules is defined
+  **once** in `lib/` (single source of truth) and imported by the modules
+  that need it. Shared values live in a `let` at the top of the file, and
+  each consumer shape is derived from them. `lib/` files are pure data —
+  plain attrsets, or functions of `home` when a value needs the user's home
+  directory; no options, no module logic.
+- Modules stay generic: they import `lib/` data and merge it with
+  user-provided options, so users can still extend or override. Per-user/
+  per-host specifics stay in `users/<name>.nix` and `hosts/<host>/default.nix`;
+  when adding a host or user, import or extend shared `lib/` data instead of
+  copying values.
 
 ## Writing Nix
 
