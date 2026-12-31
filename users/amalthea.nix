@@ -11,14 +11,10 @@
       folders = {
         keepass = "/storage/Keepass";
         themisto-backup = "/storage/themisto-backup";
+        hades-backup = "/storage/hades-backup";
         varios = "/storage/Sync/Varios";
       };
-      extraDevices = ["hades"];
     };
     backrest.enable = true;
-    # qt.enable = true;
-    # noctalia.enable = true;
-    # gtk.enable = true;
-    # niri.enable = true;
   };
 }

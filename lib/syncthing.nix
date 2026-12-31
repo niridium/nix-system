@@ -10,17 +10,22 @@
     keepass = {
       id = "keepass";
       label = "Keepass";
-      devices = ["apollo" "cronos"];
+      devices = ["apollo" "cronos" "themisto" "hades"];
     };
     themisto-backup = {
       id = "seedvaultandroidbackup";
       label = "themisto-backup";
-      devices = ["themisto" "cronos"];
+      devices = ["cronos" "themisto"];
+    };
+    hades-backup = {
+      id = "hades-backup";
+      label = "hades-backup";
+      devices = ["cronos" "hades"];
     };
     varios = {
       id = "wx5lw-r4yov";
       label = "Varios";
-      devices = ["apollo" "cronos"];
+      devices = ["apollo" "cronos" "themisto" "hades"];
       versioning = {
         type = "trashcan";
         params = {
