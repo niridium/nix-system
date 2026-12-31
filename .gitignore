@@ -3,10 +3,7 @@ glaciux/mods/invidious/docker-compose.yml
 result
 cheatsheet.txt
 
-# Devenv
-.devenv*
-devenv.local.nix
-devenv.local.yaml
+MEMORY.md
 
 # direnv
 .direnv
