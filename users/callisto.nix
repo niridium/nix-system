@@ -48,7 +48,12 @@
     eclipse.enable = true;
     syncthing = {
       enable = true;
+      deviceName = "apollo";
       passwordFile = config.security.nix-secrets.secrets."syncthing-pwd".path;
+      folders = {
+        keepass = "~/Keepass";
+        varios = "~/Varios";
+      };
     };
   };
 }
