@@ -46,6 +46,14 @@
     vscode.enable = true;
     obs-studio.enable = true;
     eclipse.enable = true;
+    rclone.remotes = {
+      "cronos".config = {
+        type = "sftp";
+        host = "cronos";
+        user = "amalthea";
+        known_hosts_file = "none";
+      };
+    };
     syncthing = {
       enable = true;
       deviceName = "apollo";
