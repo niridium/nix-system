@@ -8,6 +8,7 @@
       enable = true;
       passwordFile = config.security.nix-secrets.secrets."syncthing-pwd".path;
     };
+    backrest.enable = true;
     # qt.enable = true;
     # noctalia.enable = true;
     # gtk.enable = true;
