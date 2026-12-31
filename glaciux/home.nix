@@ -24,6 +24,7 @@
           keepassxc.enable = lib.mkDefault true;
           neovim.enable = lib.mkDefault true;
           nixSecrets.enable = lib.mkDefault true;
+          rclone.enable = lib.mkDefault true;
           ssh.enable = lib.mkDefault true;
           zsh.enable = lib.mkDefault true;
         };
@@ -49,6 +50,7 @@
       ./userMods/nixSecrets.nix
       ./userMods/obsStudio.nix
       ./userMods/qt.nix
+      ./userMods/rclone.nix
       ./userMods/zsh.nix
       ./userMods/ssh.nix
       ./userMods/syncthing.nix

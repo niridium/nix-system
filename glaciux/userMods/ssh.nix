@@ -4,6 +4,7 @@
   ...
 }: let
   cfg = config.glaciux.ssh;
+  storageBox = import ../../lib/storageBox.nix;
 in {
   options.glaciux.ssh = {
     enable = lib.mkEnableOption "ssh";
@@ -29,6 +30,7 @@ in {
             user = "git";
           };
         }
+        // storageBox.ssh
         // cfg.extraSettings;
       extraOptionOverrides = {
         "PasswordAuthentication" = "no";
