@@ -29,6 +29,7 @@
       enable = true;
       defaultUser = "callisto";
     };
+    openlogi.enable = true;
     brave = {
       enable = true;
       useBraveOrigin = true;

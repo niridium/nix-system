@@ -28,6 +28,7 @@
     ./mods/nixSecrets.nix
     ./mods/ollama.nix
     ./mods/oom.nix
+    ./mods/openlogi.nix
     ./mods/openssh.nix
     ./mods/swap.nix
     ./mods/swRaid.nix
