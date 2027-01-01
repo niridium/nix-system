@@ -57,7 +57,7 @@
       allowUsers = ["amalthea"];
     };
     llamaCpp = {
-      enable = true;
+      enable = false;
       modelsDir = "/storage/models";
     };
     virtualisation.enable = true;
