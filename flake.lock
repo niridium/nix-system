@@ -21,15 +21,16 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796648819,
-        "narHash": "sha256-jl2v9mKFyFfA7MBpDqjm5tqOVqY9BKgJSURfGeUza5g=",
+        "lastModified": 1798817061,
+        "narHash": "sha256-J/qK16DgIjIPYj6Q9rSuJG75varCoZYhlWCr1ApNmd4=",
         "owner": "niridium",
         "repo": "fluxr-backup",
-        "rev": "ed56b0bb732f5874693d502323fa3e2ad8b4e661",
+        "rev": "44e466630c00baba73b0cf66112660b93be0e716",
         "type": "github"
       },
       "original": {
         "owner": "niridium",
+        "ref": "automation",
         "repo": "fluxr-backup",
         "type": "github"
       }

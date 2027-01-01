@@ -9,6 +9,7 @@
 }: {
   imports = [
     inputs.nix-secrets.nixosModules.default
+    inputs.fluxr.nixosModules.default
     ./mods/appimage.nix
     ./mods/brave.nix
     ./mods/btrfsMaintenance.nix
@@ -108,10 +109,7 @@
     pipewire.enable = true;
   };
 
-  environment.systemPackages = with pkgs; [
-    rclone
-    inputs.fluxr.packages.${pkgs.stdenv.hostPlatform.system}.default
-  ];
+  environment.systemPackages = with pkgs; [rclone];
 
   systemd.services.systemd-suspend.serviceConfig.Environment = "SYSTEMD_SLEEP_FREEZE_USER_SESSIONS=0"; # Fix system freezing after suspend
 

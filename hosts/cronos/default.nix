@@ -1,8 +1,26 @@
 {
   imports = [./hardware-configuration.nix];
-  services.actual.enable = true;
+  services = {
+    actual.enable = true;
+    fluxr = {
+      enable = true;
+      root = "/storage";
+      target = "/storage/cronos-backup";
+      include = ''
+        immich/
+        navidrome/
+      '';
+      command = ''
+        rsync --info=progress2,stats1 --human-readable --itemize-changes -a --recursive --no-p --delete --super --chown=amalthea:users --chmod=744 --files-from=$INCLUDE_FILE $ROOT $TARGET
+      '';
+      worker = {
+        enable = true;
+        allowedUsers = ["amalthea"];
+      };
+    };
+    xserver.videoDrivers = ["nvidia"];
+  };
   hardware.nvidia.open = true;
-  services.xserver.videoDrivers = ["nvidia"];
   boot.kernel.sysctl = {
     "net.ipv4.ip_forward" = true;
     "net.ipv6.conf.all.forwarding" = true;
