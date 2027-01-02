@@ -7,6 +7,12 @@
       root = "/storage";
       target = "/storage/cronos-backup";
       include = ''
+        Games/
+        Keepass/
+        Models/
+        Music/
+        Sync/
+        searxng/
         immich/
         navidrome/
       '';

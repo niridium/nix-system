@@ -9,15 +9,6 @@
     include = ''
       VirtManager/*.xml
       {Books,DAM,Games,Pictures,Zomboid}/**
-      Projects/practicas/act/*.sh
-      Projects/practicas/act/*.typ
-      Projects/practicas/act/*.drawio
-      Projects/practicas/act/img/*
-      .config/{fluxr,nvim}/**
-      .pi/agent/{auth.json,settings.json,models-store.json,trust.json,web-search.json,SYSTEM.md}
-      .pi/agent/{sessions,skills,memory,pi-pretty}/**
-      .pi/agent/extensions/pi-permission-system/config.json
-      .pi/pi-acp/session-map.json
     '';
     peers.cronos.sshUser = "amalthea";
   };
